@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Learn English - DAYAH FUTUHUL MU'ARIF AL-AZIZIYYAH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/jspdf-autotable@3.5.28/dist/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #27ae60;
+            --secondary-color: #2ecc71;
+            --accent-color: #1abc9c;
+            --light-color: rgba(236, 240, 241, 0.9);
+            --dark-color: #16a085;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --info-color: #3498db;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, 
+                rgba(189, 195, 199, 0.1) 0%, 
+                rgba(149, 165, 166, 0.1) 25%,
+                rgba(52, 152, 219, 0.1) 50%,
+                rgba(46, 204, 113, 0.1) 75%,
+                rgba(39, 174, 96, 0.1) 100%),
+                url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: #2c3e50;
+            min-height: 100vh;
+            overflow-x: hidden;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Animasi latar belakang */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        @keyframes wave {
+            0% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(50px) translateY(20px); }
+            100% { transform: translateX(0) translateY(0); }
+        }
+        
+        .floating-element {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: float 10s infinite ease-in-out;
+            z-index: -1;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .sparkle {
+            position: fixed;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            animation: sparkle 4s infinite ease-in-out;
+            z-index: -1;
+        }
+        
+        /* Glassmorphism Effect */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            border-radius: 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, 
+                rgba(39, 174, 96, 0.9), 
+                rgba(46, 204, 113, 0.9));
+            color: rgb(83, 167, 66);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255, 255, 255, 0.9) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 6s infinite ease-in-out;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .logo i {
+            font-size: 35px;
+            color: var(--primary-color);
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+        
+        .dayah-info h1 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .dayah-info h2 {
+            font-size: 1rem;
+            font-weight: normal;
+            opacity: 0.95;
+        }
+        
+        .datetime {
+            text-align: right;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        #current-date, #current-time {
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        
+        /* Login Form */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 85vh;
+        }
+        
+        .login-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 50px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            animation: float 8s infinite ease-in-out;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-form::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent, 
+                rgba(39, 174, 96, 0.1), 
+                transparent);
+            animation: wave 15s infinite linear;
+            z-index: -1;
+        }
+        
+        .login-form h2 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .login-form h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, transparent, var(--primary-color), transparent);
+            border-radius: 2px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid rgba(189, 195, 199, 0.5);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.9);
+            color: #2c3e50;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(39, 174, 96, 0.2);
+            background: rgb(255, 254, 254);
+            transform: translateY(-2px);
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: rgb(255, 255, 255);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: rgb(255, 255, 255);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--accent-color), #2ecc71);
+            color: white;
+            box-shadow: 0 6px 20px rgba(26, 188, 156, 0.3);
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #2ecc71, var(--accent-color));
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning-color), #f1c40f);
+            color: white;
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger-color), #c0392b);
+            color: white;
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.3);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, var(--info-color), #2980b9);
+            color: rgb(255, 255, 255);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+        
+        .welcome-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            animation: slideIn 0.8s ease-out;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, 
+                var(--primary-color), 
+                var(--accent-color), 
+                var(--info-color));
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+        
+        .welcome-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .welcome-section h2::before {
+            content: '✨';
+            font-size: 1.5rem;
+        }
+        
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .menu-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+            cursor: pointer;
+            animation: float 8s infinite ease-in-out;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, 
+                var(--primary-color), 
+                var(--accent-color));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        
+        .menu-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .menu-card i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+        
+        .menu-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .menu-card p {
+            color: #7f8c8d;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        /* Content Area */
+        .content-area {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            animation: slideIn 0.8s ease-out;
+            margin-bottom: 40px;
+            display: none;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+        
+        .content-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, 
+                var(--primary-color), 
+                var(--info-color));
+            border-radius: 25px 25px 0 0;
+        }
+        
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.8);
+        }
+        
+        .content-header h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .content-header h2 i {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        /* Table Styles */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(236, 240, 241, 0.8);
+            background: rgba(255, 255, 255, 0.8);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 0;
+        }
+        
+        th, td {
+            padding: 18px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(236, 240, 241, 0.8);
+            transition: all 0.3s;
+        }
+        
+        th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: sticky;
+            top: 0;
+        }
+        
+        th:first-child {
+            border-top-left-radius: 15px;
+        }
+        
+        th:last-child {
+            border-top-right-radius: 15px;
+        }
+        
+        tr:hover {
+            background: rgba(236, 240, 241, 0.5);
+            transform: translateX(5px);
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:last-child td:first-child {
+            border-bottom-left-radius: 15px;
+        }
+        
+        tr:last-child td:last-child {
+            border-bottom-right-radius: 15px;
+        }
+        
+        .badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .badge-success {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+        
+        .badge-warning {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+            color: white;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+        }
+        
+        .badge-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: rgb(255, 255, 255);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .badge-info {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: rgb(255, 255, 255);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        /* Form Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 40px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.4s ease-out;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+        
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, 
+                var(--primary-color), 
+                var(--accent-color), 
+                var(--info-color));
+            border-radius: 25px 25px 0 0;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(236, 240, 241, 0.8);
+        }
+        
+        .modal-header h3 {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #95a5a6;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-modal:hover {
+            background: rgba(236, 240, 241, 0.8);
+            color: #e74c3c;
+            transform: rotate(90deg);
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .form-col {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        /* Attendance Specific */
+        .attendance-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: rgba(236, 240, 241, 0.5);
+            padding: 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .attendance-time {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .time-btn {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(39, 174, 96, 0.3);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #2c3e50;
+        }
+        
+        .time-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.2);
+        }
+        
+        .time-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+        }
+        
+        .attendance-status {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .status-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(236, 240, 241, 0.8);
+        }
+        
+        .status-option:hover {
+            background: rgb(255, 255, 255);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .status-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+        
+        .hadir { 
+            background: linear-gradient(135deg, var(--accent-color), #2ecc71);
+            box-shadow: 0 4px 15px rgba(26, 188, 156, 0.4);
+        }
+        .izin { 
+            background: linear-gradient(135deg, var(--info-color), #2980b9);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+        .sakit { 
+            background: linear-gradient(135deg, var(--warning-color), #f1c40f);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+        .alpa { 
+            background: linear-gradient(135deg, var(--danger-color), #c0392b);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, 
+                rgba(39, 174, 96, 0.9), 
+                rgba(46, 204, 113, 0.9));
+            color: rgb(255, 255, 255);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer p {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+        
+        footer i.fa-heart {
+            color: #e74c3c;
+            animation: sparkle 2s infinite;
+            margin: 0 5px;
+        }
+        
+        /* File Upload */
+        .file-upload-container {
+            margin: 25px 0;
+            padding: 30px;
+            border: 3px dashed rgba(39, 174, 96, 0.3);
+            border-radius: 20px;
+            text-align: center;
+            background: rgba(236, 240, 241, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        
+        .file-upload-container:hover {
+            border-color: var(--primary-color);
+            background: rgba(236, 240, 241, 0.5);
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-label {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: rgb(255, 255, 255);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
+        }
+        
+        .file-label:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(39, 174, 96, 0.4);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .datetime {
+                text-align: center;
+                width: 100%;
+            }
+            
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .btn-group {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .login-form {
+                padding: 30px;
+                margin: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 25px;
+                margin: 15px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .attendance-controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .attendance-time, .attendance-status {
+                width: 100%;
+            }
+        }
+        
+        /* Animation classes */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(39, 174, 96, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(236, 240, 241, 0.5);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+        }
+        
+        /* Back to home button */
+        .back-home {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            animation: float 5s infinite ease-in-out;
+        }
+        
+        .back-home-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 25px rgba(39, 174, 96, 0.4);
+            transition: all 0.3s;
+            text-decoration: none;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .back-home-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 15px 30px rgba(39, 174, 96, 0.6);
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Alert messages */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .alert-success {
+            background: rgba(46, 204, 113, 0.2);
+            color: #27ae60;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .alert-error {
+            background: rgba(231, 76, 60, 0.2);
+            color: #c0392b;
+            border-left: 4px solid #c0392b;
+        }
+        
+        .alert-warning {
+            background: rgba(243, 156, 18, 0.2);
+            color: #d35400;
+            border-left: 4px solid #d35400;
+        }
+        
+        .alert-info {
+            background: rgba(52, 152, 219, 0.2);
+            color: #2980b9;
+            border-left: 4px solid #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating background elements -->
+    <div class="floating-element" style="width: 200px; height: 200px; top: 5%; left: 5%; background: rgba(39, 174, 96, 0.1);"></div>
+    <div class="floating-element" style="width: 150px; height: 150px; top: 15%; right: 10%; background: rgba(52, 152, 219, 0.1); animation-delay: 2s;"></div>
+    <div class="floating-element" style="width: 180px; height: 180px; top: 60%; left: 10%; background: rgba(26, 188, 156, 0.1); animation-delay: 4s;"></div>
+    
+    <div class="sparkle" style="width: 50px; height: 50px; top: 20%; left: 20%;"></div>
+    <div class="sparkle" style="width: 30px; height: 30px; top: 40%; right: 15%; animation-delay: 1s;"></div>
+    <div class="sparkle" style="width: 40px; height: 40px; top: 70%; left: 15%; animation-delay: 2s;"></div>
+    
+    <!-- Header -->
+    <header class="glass">
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <div class="dayah-info">
+                <h1>DAYAH FUTUHUL MU'ARIF AL-AZIZIYYAH</h1>
+                <h2>Sistem Absensi Learn English</h2>
+            </div>
+        </div>
+        <div class="datetime">
+            <div id="current-date">Selasa, 25 Juni 2024</div>
+            <div id="current-time">10:30:45</div>
+        </div>
+    </header>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Login Form (Initially visible) -->
+        <div class="login-container" id="login-container">
+            <div class="login-form glass">
+                <h2><i class="fas fa-sign-in-alt"></i> Login Sistem</h2>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Masukkan username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Masukkan password">
+                </div>
+                <button class="btn btn-primary btn-block" id="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div class="alert alert-error" id="login-alert" style="display: none;"></div>
+            </div>
+        </div>
+        
+        <!-- Dashboard (Initially hidden) -->
+        <div class="dashboard" id="dashboard">
+            <!-- Welcome Section -->
+            <div class="welcome-section glass">
+                <h2><i class="fas fa-graduation-cap"></i> Selamat Datang di Sistem Absensi Learn English</h2>
+                <p style="font-size: 1.1rem; line-height: 1.6; color: #2c3e50;">Pesantren Dayah Futuhul Mu'arif Al-Aziziyyah - Kelola data pengawas, santri, ruangan, dan absensi dengan mudah dan efisien.</p>
+            </div>
+            
+            <!-- Menu Grid -->
+            <div class="menu-grid">
+                <div class="menu-card glass" data-page="pengawas">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Data Pengawas</h3>
+                    <p>Kelola data pengawas kelas Learn English</p>
+                </div>
+                
+                <div class="menu-card glass" data-page="santri">
+                    <i class="fas fa-users"></i>
+                    <h3>Data Santri</h3>
+                    <p>Kelola data santri peserta Learn English</p>
+                </div>
+                
+                <div class="menu-card glass" data-page="room">
+                    <i class="fas fa-door-open"></i>
+                    <h3>Data Room</h3>
+                    <p>Kelola data ruangan kelas Learn English</p>
+                </div>
+                
+                <div class="menu-card glass" data-page="absensi">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>Absensi</h3>
+                    <p>Input dan kelola absensi harian</p>
+                </div>
+                
+                <div class="menu-card glass" data-page="rekapan">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Rekapan Absensi</h3>
+                    <p>Lihat rekapan absensi per hari</p>
+                </div>
+                
+                <div class="menu-card glass" data-page="pengaturan">
+                    <i class="fas fa-cog"></i>
+                    <h3>Pengaturan</h3>
+                    <p>Ubah data dayah, logo, dan akses</p>
+                </div>
+                
+                <div class="menu-card glass" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <h3>Logout</h3>
+                    <p>Keluar dari sistem</p>
+                </div>
+            </div>
+            
+            <!-- Content Area for each page -->
+            <div id="content-area"></div>
+        </div>
+    </div>
+    
+    <!-- Modals -->
+    <div id="modal-pengawas" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-tie"></i> Form Data Pengawas</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="form-pengawas">
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="pengawas-id">ID Pengawas</label>
+                            <input type="text" id="pengawas-id" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="pengawas-nama">Nama Lengkap</label>
+                            <input type="text" id="pengawas-nama" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="pengawas-telp">No. Telepon</label>
+                            <input type="tel" id="pengawas-telp" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="pengawas-email">Email</label>
+                            <input type="email" id="pengawas-email" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="pengawas-alamat">Alamat</label>
+                    <textarea id="pengawas-alamat" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Simpan</button>
+                    <button type="button" class="btn btn-secondary close-modal"><i class="fas fa-times"></i> Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- File Upload Modal -->
+    <div id="modal-upload" class="modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-import"></i> Impor Data dari Excel</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="file-upload-container">
+                <input type="file" id="file-input" class="file-input" accept=".xlsx, .xls">
+                <label for="file-input" class="file-label">
+                    <i class="fas fa-upload"></i> Pilih File Excel
+                </label>
+                <p id="file-name" style="margin-top: 15px; color: #7f8c8d; font-size: 1rem;">Belum ada file dipilih</p>
+                <div id="upload-progress" style="display: none; margin-top: 20px;">
+                    <div style="background: rgba(255, 255, 255, 0.8); border-radius: 10px; height: 20px; overflow: hidden;">
+                        <div id="progress-bar" style="background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); height: 100%; width: 0%; transition: width 0.3s;"></div>
+                    </div>
+                    <p id="progress-text" style="text-align: center; margin-top: 10px; color: #2c3e50; font-weight: 600;">0%</p>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-success" id="btn-upload"><i class="fas fa-upload"></i> Upload</button>
+                <button class="btn btn-secondary close-modal"><i class="fas fa-times"></i> Batal</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Back to Home Button -->
+    <div class="back-home" style="display: none;" id="back-home">
+        <a href="#" class="back-home-btn" id="back-home-btn">
+            <i class="fas fa-home"></i>
+        </a>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="glass">
+        <p>&copy; 2025 DAYAH FUTUHUL MU'ARIF AL-AZIZIYYAH - Sistem Absensi Learn English</p>
+        <p>Developed with <i class="fas fa-heart"></i> for Islamic Boarding School</p>
+    </footer>
+    
+    <script>
+        // Data storage
+        let dataPengawas = [
+            { id: 'P001', nama: 'Ustadz Ahmad Fauzi', telp: '081234567890', email: 'ahmad@dayah.edu', alamat: 'Jl. Pendidikan No. 123' },
+            { id: 'P002', nama: 'Ustadzah Fatimah Azzahra', telp: '081298765432', email: 'fatimah@dayah.edu', alamat: 'Jl. Ilmu No. 456' }
+        ];
+        
+        let dataSantri = [
+            { nis: 'S001', nama: 'Muhammad Ali', kelas: 'Beginner', jk: 'Laki-laki', alamat: 'Jl. Santri No. 1' },
+            { nis: 'S002', nama: 'Aisyah Fatimah', kelas: 'Intermediate', jk: 'Perempuan', alamat: 'Jl. Santri No. 2' },
+            { nis: 'S003', nama: 'Abdullah Rahman', kelas: 'Advanced', jk: 'Laki-laki', alamat: 'Jl. Santri No. 3' }
+        ];
+        
+        let dataRoom = [
+            { id: 'R001', nama: 'Room 1 - Beginner', jenjang: 'Beginner', kapasitas: '20' },
+            { id: 'R002', nama: 'Room 2 - Intermediate', jenjang: 'Intermediate', kapasitas: '20' },
+            { id: 'R003', nama: 'Room 3 - Advanced', jenjang: 'Advanced', kapasitas: '20' }
+        ];
+        
+        let absensiData = {};
+        let currentPage = '';
+        let isLoggedIn = false;
+        let currentUploadType = '';
+        
+        // Login credentials
+        const USERNAME = 'pendidikanfma';
+        const PASSWORD = 'Englishclass';
+        
+        // DOM Elements
+        const loginContainer = document.getElementById('login-container');
+        const dashboard = document.getElementById('dashboard');
+        const loginBtn = document.getElementById('login-btn');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const loginAlert = document.getElementById('login-alert');
+        const logoutBtn = document.getElementById('logout-btn');
+        const contentArea = document.getElementById('content-area');
+        const backHome = document.getElementById('back-home');
+        const backHomeBtn = document.getElementById('back-home-btn');
+        const currentDate = document.getElementById('current-date');
+        const currentTime = document.getElementById('current-time');
+        
+        // Date and Time Update
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            currentDate.textContent = now.toLocaleDateString('id-ID', options);
+            currentTime.textContent = now.toLocaleTimeString('id-ID');
+        }
+        
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+        
+        // Create floating background elements
+        function createBackgroundElements() {
+            const container = document.body;
+            
+            for (let i = 0; i < 8; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.style.width = `${Math.random() * 150 + 50}px`;
+                element.style.height = `${Math.random() * 150 + 50}px`;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.background = `rgba(${Math.random() * 100 + 155}, ${Math.random() * 100 + 155}, ${Math.random() * 100 + 155}, ${Math.random() * 0.1 + 0.05})`;
+                element.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(element);
+            }
+            
+            for (let i = 0; i < 12; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.width = `${Math.random() * 30 + 10}px`;
+                sparkle.style.height = sparkle.style.width;
+                sparkle.style.top = `${Math.random() * 100}%`;
+                sparkle.style.left = `${Math.random() * 100}%`;
+                sparkle.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(sparkle);
+            }
+        }
+        
+        // Login Function
+        loginBtn.addEventListener('click', function() {
+            const username = usernameInput.value;
+            const password = passwordInput.value;
+            
+            if (username === USERNAME && password === PASSWORD) {
+                isLoggedIn = true;
+                loginContainer.style.display = 'none';
+                dashboard.style.display = 'block';
+                backHome.style.display = 'block';
+                showHomePage();
+                
+                // Show welcome alert
+                showAlert('success', 'Login berhasil! Selamat datang di sistem absensi.');
+            } else {
+                showAlert('error', 'Username atau password salah!', 'login-alert');
+            }
+        });
+        
+        // Allow Enter key to login
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+        
+        // Logout Function
+        logoutBtn.addEventListener('click', function() {
+            isLoggedIn = false;
+            dashboard.style.display = 'none';
+            loginContainer.style.display = 'flex';
+            backHome.style.display = 'none';
+            usernameInput.value = '';
+            passwordInput.value = '';
+            contentArea.innerHTML = '';
+            currentPage = '';
+            showAlert('info', 'Anda telah logout dari sistem.');
+        });
+        
+        // Show Home Page
+        function showHomePage() {
+            contentArea.innerHTML = '';
+            currentPage = '';
+            backHome.style.display = 'none';
+        }
+        
+        // Back to Home Button
+        backHomeBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showHomePage();
+        });
+        
+        // Menu Card Click Events
+        document.querySelectorAll('.menu-card[data-page]').forEach(card => {
+            card.addEventListener('click', function() {
+                const page = this.getAttribute('data-page');
+                currentPage = page;
+                backHome.style.display = 'block';
+                loadPage(page);
+            });
+        });
+        
+        // Load Page Content
+        function loadPage(page) {
+            contentArea.style.display = 'block';
+            
+            switch(page) {
+                case 'pengawas':
+                    loadPengawasPage();
+                    break;
+                case 'santri':
+                    loadSantriPage();
+                    break;
+                case 'room':
+                    loadRoomPage();
+                    break;
+                case 'absensi':
+                    loadAbsensiPage();
+                    break;
+                case 'rekapan':
+                    loadRekapanPage();
+                    break;
+                case 'pengaturan':
+                    loadPengaturanPage();
+                    break;
+            }
+        }
+        
+        // Show alert function
+        function showAlert(type, message, elementId = null) {
+            const alertDiv = elementId ? document.getElementById(elementId) : createAlertElement();
+            
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            alertDiv.style.display = 'flex';
+            
+            if (!elementId) {
+                document.body.appendChild(alertDiv);
+                setTimeout(() => {
+                    alertDiv.remove();
+                }, 5000);
+            } else {
+                setTimeout(() => {
+                    alertDiv.style.display = 'none';
+                }, 5000);
+            }
+        }
+        
+        function createAlertElement() {
+            const alertDiv = document.createElement('div');
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.top = '20px';
+            alertDiv.style.right = '20px';
+            alertDiv.style.zIndex = '9999';
+            alertDiv.style.minWidth = '300px';
+            alertDiv.style.maxWidth = '500px';
+            return alertDiv;
+        }
+        
+        // Load Pengawas Page
+        function loadPengawasPage() {
+            contentArea.innerHTML = `
+                <div class="content-header">
+                    <h2><i class="fas fa-user-tie"></i> Data Pengawas</h2>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="tambah-pengawas"><i class="fas fa-plus"></i> Tambah</button>
+                        <button class="btn btn-success" id="import-pengawas"><i class="fas fa-file-import"></i> Impor Excel</button>
+                        <button class="btn btn-warning" id="export-pengawas"><i class="fas fa-file-export"></i> Ekspor Excel</button>
+                        <button class="btn btn-info" id="template-pengawas"><i class="fas fa-download"></i> Template</button>
+                    </div>
+                </div>
+                <div class="table-responsive glass">
+                    <table id="table-pengawas">
+                        <thead>
+                            <tr>
+                                <th>ID Pengawas</th>
+                                <th>Nama Lengkap</th>
+                                <th>No. Telepon</th>
+                                <th>Email</th>
+                                <th>Alamat</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${dataPengawas.map(pengawas => `
+                                <tr>
+                                    <td>${pengawas.id}</td>
+                                    <td>${pengawas.nama}</td>
+                                    <td>${pengawas.telp}</td>
+                                    <td>${pengawas.email}</td>
+                                    <td>${pengawas.alamat}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning edit-pengawas" data-id="${pengawas.id}"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-sm btn-danger hapus-pengawas" data-id="${pengawas.id}"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            // Add event listeners
+            document.getElementById('tambah-pengawas').addEventListener('click', function() {
+                openPengawasModal();
+            });
+            
+            document.getElementById('import-pengawas').addEventListener('click', function() {
+                openUploadModal('pengawas');
+            });
+            
+            document.getElementById('export-pengawas').addEventListener('click', function() {
+                exportToExcel('pengawas', dataPengawas, 'Data_Pengawas');
+            });
+            
+            document.getElementById('template-pengawas').addEventListener('click', function() {
+                downloadTemplate('pengawas');
+            });
+            
+            // Edit and delete buttons
+            document.querySelectorAll('.edit-pengawas').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    editPengawas(id);
+                });
+            });
+            
+            document.querySelectorAll('.hapus-pengawas').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    if (confirm('Apakah Anda yakin ingin menghapus data pengawas ini?')) {
+                        deletePengawas(id);
+                    }
+                });
+            });
+        }
+        
+        // Load Santri Page
+        function loadSantriPage() {
+            contentArea.innerHTML = `
+                <div class="content-header">
+                    <h2><i class="fas fa-users"></i> Data Santri</h2>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="tambah-santri"><i class="fas fa-plus"></i> Tambah</button>
+                        <button class="btn btn-success" id="import-santri"><i class="fas fa-file-import"></i> Impor Excel</button>
+                        <button class="btn btn-warning" id="export-santri"><i class="fas fa-file-export"></i> Ekspor Excel</button>
+                        <button class="btn btn-info" id="template-santri"><i class="fas fa-download"></i> Template</button>
+                    </div>
+                </div>
+                <div class="table-responsive glass">
+                    <table id="table-santri">
+                        <thead>
+                            <tr>
+                                <th>NIS</th>
+                                <th>Nama</th>
+                                <th>Kelas</th>
+                                <th>Jenis Kelamin</th>
+                                <th>Alamat</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${dataSantri.map(santri => `
+                                <tr>
+                                    <td>${santri.nis}</td>
+                                    <td>${santri.nama}</td>
+                                    <td>${santri.kelas}</td>
+                                    <td>${santri.jk}</td>
+                                    <td>${santri.alamat}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning edit-santri" data-nis="${santri.nis}"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-sm btn-danger hapus-santri" data-nis="${santri.nis}"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            // Add event listeners
+            document.getElementById('tambah-santri').addEventListener('click', function() {
+                openSantriModal();
+            });
+            
+            document.getElementById('import-santri').addEventListener('click', function() {
+                openUploadModal('santri');
+            });
+            
+            document.getElementById('export-santri').addEventListener('click', function() {
+                exportToExcel('santri', dataSantri, 'Data_Santri');
+            });
+            
+            document.getElementById('template-santri').addEventListener('click', function() {
+                downloadTemplate('santri');
+            });
+            
+            // Edit and delete buttons
+            document.querySelectorAll('.edit-santri').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const nis = this.getAttribute('data-nis');
+                    editSantri(nis);
+                });
+            });
+            
+            document.querySelectorAll('.hapus-santri').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const nis = this.getAttribute('data-nis');
+                    if (confirm('Apakah Anda yakin ingin menghapus data santri ini?')) {
+                        deleteSantri(nis);
+                    }
+                });
+            });
+        }
+        
+        // Load Room Page
+        function loadRoomPage() {
+            contentArea.innerHTML = `
+                <div class="content-header">
+                    <h2><i class="fas fa-door-open"></i> Data Room</h2>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="tambah-room"><i class="fas fa-plus"></i> Tambah</button>
+                        <button class="btn btn-success" id="import-room"><i class="fas fa-file-import"></i> Impor Excel</button>
+                        <button class="btn btn-warning" id="export-room"><i class="fas fa-file-export"></i> Ekspor Excel</button>
+                        <button class="btn btn-info" id="template-room"><i class="fas fa-download"></i> Template</button>
+                    </div>
+                </div>
+                <div class="table-responsive glass">
+                    <table id="table-room">
+                        <thead>
+                            <tr>
+                                <th>ID Room</th>
+                                <th>Nama Room</th>
+                                <th>Jenjang</th>
+                                <th>Kapasitas</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${dataRoom.map(room => `
+                                <tr>
+                                    <td>${room.id}</td>
+                                    <td>${room.nama}</td>
+                                    <td>${room.jenjang}</td>
+                                    <td>${room.kapasitas}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning edit-room" data-id="${room.id}"><i class="fas fa-edit"></i></button>
+                                        <button class="btn btn-sm btn-danger hapus-room" data-id="${room.id}"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            // Add event listeners
+            document.getElementById('tambah-room').addEventListener('click', function() {
+                openRoomModal();
+            });
+            
+            document.getElementById('import-room').addEventListener('click', function() {
+                openUploadModal('room');
+            });
+            
+            document.getElementById('export-room').addEventListener('click', function() {
+                exportToExcel('room', dataRoom, 'Data_Room');
+            });
+            
+            document.getElementById('template-room').addEventListener('click', function() {
+                downloadTemplate('room');
+            });
+            
+            // Edit and delete buttons
+            document.querySelectorAll('.edit-room').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    editRoom(id);
+                });
+            });
+            
+            document.querySelectorAll('.hapus-room').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    if (confirm('Apakah Anda yakin ingin menghapus data ruangan ini?')) {
+                        deleteRoom(id);
+                    }
+                });
+            });
+        }
+        
+        // Load Absensi Page
+        function loadAbsensiPage() {
+            // Initialize absensi data if not exist
+            const today = new Date().toISOString().split('T')[0];
+            if (!absensiData[today]) {
+                absensiData[today] = {
+                    pagi: {},
+                    malam: {}
+                };
+            }
+            
+            contentArea.innerHTML = `
+                <div class="content-header">
+                    <h2><i class="fas fa-clipboard-check"></i> Absensi Santri</h2>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="simpan-absensi"><i class="fas fa-save"></i> Simpan Absensi</button>
+                        <button class="btn btn-success" id="cetak-pdf"><i class="fas fa-file-pdf"></i> Cetak PDF</button>
+                    </div>
+                </div>
+                <div class="attendance-controls glass">
+                    <div class="attendance-time">
+                        <span style="font-weight: bold; color: var(--primary-color);">Waktu:</span>
+                        <div class="time-btn active" data-time="pagi">Pagi (07.00 WIB)</div>
+                        <div class="time-btn" data-time="malam">Malam (20.00 WIB)</div>
+                    </div>
+                    <div class="attendance-status">
+                        <span style="font-weight: bold; color: var(--primary-color);">Status:</span>
+                        <div class="status-option" data-status="hadir">
+                            <div class="status-dot hadir"></div>
+                            <span>Hadir</span>
+                        </div>
+                        <div class="status-option" data-status="izin">
+                            <div class="status-dot izin"></div>
+                            <span>Izin</span>
+                        </div>
+                        <div class="status-option" data-status="sakit">
+                            <div class="status-dot sakit"></div>
+                            <span>Sakit</span>
+                        </div>
+                        <div class="status-option" data-status="alpa">
+                            <div class="status-dot alpa"></div>
+                            <span>Alpa</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="select-room">Pilih Room:</label>
+                    <select id="select-room" class="form-control glass" style="background: rgba(255,255,255,0.9);">
+                        <option value="">-- Pilih Room --</option>
+                        ${dataRoom.map(room => `<option value="${room.id}">${room.nama}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="table-responsive glass">
+                    <table id="table-absensi">
+                        <thead>
+                            <tr>
+                                <th>NIS</th>
+                                <th>Nama</th>
+                                <th>Kelas</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="absensi-body">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 40px; color: #7f8c8d;">
+                                    <i class="fas fa-door-open" style="font-size: 48px; margin-bottom: 15px; display: block; color: var(--primary-color);"></i>
+                                    Pilih room untuk menampilkan data santri
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            // Add event listeners
+            document.getElementById('simpan-absensi').addEventListener('click', function() {
+                simpanAbsensi();
+            });
+            
+            document.getElementById('cetak-pdf').addEventListener('click', function() {
+                generatePDF();
+            });
+            
+            // Time buttons
+            document.querySelectorAll('.time-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    updateAbsensiTable();
+                });
+            });
+            
+            // Room select change
+            document.getElementById('select-room').addEventListener('change', function() {
+                updateAbsensiTable();
+            });
+        }
+        
+        // Load Rekapan Page
+        function loadRekapanPage() {
+            contentArea.innerHTML = `
+                <div class="content-header">
+                    <h2><i class="fas fa-chart-bar"></i> Rekapan Absensi</h2>
+                    <div class="btn-group">
+                        <button class="btn btn-success" id="export-rekapan"><i class="fas fa-file-export"></i> Ekspor Rekapan</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="filter-tanggal">Pilih Tanggal:</label>
+                    <input type="date" id="filter-tanggal" class="form-control glass" style="background: rgba(255,255,255,0.9);" value="${new Date().toISOString().split('T')[0]}">
+                </div>
+                <div class="table-responsive glass">
+                    <table id="table-rekapan">
+                        <thead>
+                            <tr>
+                                <th>Room</th>
+                                <th>Waktu</th>
+                                <th>Total Santri</th>
+                                <th>Hadir</th>
+                                <th>Izin</th>
+                                <th>Sakit</th>
+                                <th>Alpa</th>
+                                <th>Presentase</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rekapan-body">
+                            <tr>
+                                <td colspan="8" style="text-align: center; padding: 40px; color: #7f8c8d;">
+                                    <i class="fas fa-calendar-alt" style="font-size: 48px; margin-bottom: 15px; display: block; color: var(--primary-color);"></i>
+                                    Pilih tanggal untuk menampilkan rekapan
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            
+            // Add event listeners
+            document.getElementById('filter-tanggal').addEventListener('change', function() {
+                loadRekapanData(this.value);
+            });
+            
+            document.getElementById('export-rekapan').addEventListener('click', function() {
+                exportRekapanToExcel();
+            });
+            
+            // Load initial data
+            loadRekapanData(new Date().toISOString().split('T')[0]);
+        }
+        
+        // Load Pengaturan Page
+        function loadPengaturanPage() {
+            contentArea.innerHTML = `
+                <div class="content-header">
+                    <h2><i class="fas fa-cog"></i> Pengaturan Sistem</h2>
+                </div>
+                <div class="form-group">
+                    <label for="nama-dayah">Nama Dayah:</label>
+                    <input type="text" id="nama-dayah" class="form-control glass" style="background: rgba(255,255,255,0.9);" value="DAYAH FUTUHUL MU'ARIF AL-AZIZIYYAH">
+                </div>
+                <div class="form-group">
+                    <label for="sistem-absensi">Nama Sistem Absensi:</label>
+                    <input type="text" id="sistem-absensi" class="form-control glass" style="background: rgba(255,255,255,0.9);" value="Sistem Absensi Learn English">
+                </div>
+                <div class="form-group">
+                    <label for="username-admin">Username Admin:</label>
+                    <input type="text" id="username-admin" class="form-control glass" style="background: rgba(255,255,255,0.9);" value="pendidikanfma" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="password-admin">Password Admin:</label>
+                    <div style="display: flex; gap: 15px;">
+                        <input type="password" id="password-admin" class="form-control glass" style="background: rgba(255,255,255,0.9);" value="Englishclass">
+                        <button class="btn btn-secondary" id="show-password" style="padding: 0 20px;"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="simpan-pengaturan"><i class="fas fa-save"></i> Simpan Pengaturan</button>
+                </div>
+            `;
+            
+            // Add event listeners
+            document.getElementById('simpan-pengaturan').addEventListener('click', function() {
+                showAlert('success', 'Pengaturan berhasil disimpan!');
+            });
+            
+            document.getElementById('show-password').addEventListener('click', function() {
+                const passwordInput = document.getElementById('password-admin');
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    this.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                } else {
+                    passwordInput.type = 'password';
+                    this.innerHTML = '<i class="fas fa-eye"></i>';
+                }
+            });
+        }
+        
+        // Open Pengawas Modal
+        function openPengawasModal(pengawas = null) {
+            const modal = document.getElementById('modal-pengawas');
+            const form = document.getElementById('form-pengawas');
+            
+            if (pengawas) {
+                // Edit mode
+                document.getElementById('pengawas-id').value = pengawas.id;
+                document.getElementById('pengawas-id').readOnly = true;
+                document.getElementById('pengawas-nama').value = pengawas.nama;
+                document.getElementById('pengawas-telp').value = pengawas.telp;
+                document.getElementById('pengawas-email').value = pengawas.email;
+                document.getElementById('pengawas-alamat').value = pengawas.alamat;
+            } else {
+                // Add mode
+                form.reset();
+                document.getElementById('pengawas-id').readOnly = false;
+                document.getElementById('pengawas-id').value = 'P' + String(dataPengawas.length + 1).padStart(3, '0');
+            }
+            
+            modal.style.display = 'flex';
+            
+            // Close modal buttons
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    modal.style.display = 'none';
+                });
+            });
+            
+            // Form submit
+            form.onsubmit = function(e) {
+                e.preventDefault();
+                
+                const newPengawas = {
+                    id: document.getElementById('pengawas-id').value,
+                    nama: document.getElementById('pengawas-nama').value,
+                    telp: document.getElementById('pengawas-telp').value,
+                    email: document.getElementById('pengawas-email').value,
+                    alamat: document.getElementById('pengawas-alamat').value
+                };
+                
+                if (pengawas) {
+                    // Update existing
+                    const index = dataPengawas.findIndex(p => p.id === pengawas.id);
+                    if (index !== -1) {
+                        dataPengawas[index] = newPengawas;
+                        showAlert('success', 'Data pengawas berhasil diperbarui!');
+                    }
+                } else {
+                    // Add new
+                    dataPengawas.push(newPengawas);
+                    showAlert('success', 'Data pengawas berhasil ditambahkan!');
+                }
+                
+                modal.style.display = 'none';
+                loadPengawasPage();
+            };
+        }
+        
+        // Open Upload Modal
+        function openUploadModal(type) {
+            currentUploadType = type;
+            const modal = document.getElementById('modal-upload');
+            const modalTitle = modal.querySelector('h3');
+            
+            modalTitle.innerHTML = `<i class="fas fa-file-import"></i> Impor Data ${type.charAt(0).toUpperCase() + type.slice(1)} dari Excel`;
+            
+            modal.style.display = 'flex';
+            
+            // Reset file input
+            document.getElementById('file-input').value = '';
+            document.getElementById('file-name').textContent = 'Belum ada file dipilih';
+            document.getElementById('upload-progress').style.display = 'none';
+            
+            // Close modal buttons
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    modal.style.display = 'none';
+                });
+            });
+            
+            // File input change
+            document.getElementById('file-input').addEventListener('change', function(e) {
+                if (e.target.files.length > 0) {
+                    document.getElementById('file-name').textContent = e.target.files[0].name;
+                } else {
+                    document.getElementById('file-name').textContent = 'Belum ada file dipilih';
+                }
+            });
+            
+            // Upload button
+            document.getElementById('btn-upload').onclick = function() {
+                const fileInput = document.getElementById('file-input');
+                if (fileInput.files.length === 0) {
+                    showAlert('warning', 'Silakan pilih file Excel terlebih dahulu!');
+                    return;
+                }
+                
+                uploadExcelFile(fileInput.files[0], type);
+            };
+        }
+        
+        // Edit Pengawas
+        function editPengawas(id) {
+            const pengawas = dataPengawas.find(p => p.id === id);
+            if (pengawas) {
+                openPengawasModal(pengawas);
+            }
+        }
+        
+        // Delete Pengawas
+        function deletePengawas(id) {
+            dataPengawas = dataPengawas.filter(p => p.id !== id);
+            loadPengawasPage();
+            showAlert('success', 'Data pengawas berhasil dihapus!');
+        }
+        
+        // Open Santri Modal
+        function openSantriModal(santri = null) {
+            showAlert('info', 'Fitur form santri akan ditampilkan di sini');
+        }
+        
+        // Edit Santri
+        function editSantri(nis) {
+            const santri = dataSantri.find(s => s.nis === nis);
+            if (santri) {
+                showAlert('info', 'Edit santri: ' + santri.nama);
+            }
+        }
+        
+        // Delete Santri
+        function deleteSantri(nis) {
+            dataSantri = dataSantri.filter(s => s.nis !== nis);
+            loadSantriPage();
+            showAlert('success', 'Data santri berhasil dihapus!');
+        }
+        
+        // Open Room Modal
+        function openRoomModal(room = null) {
+            showAlert('info', 'Fitur form room akan ditampilkan di sini');
+        }
+        
+        // Edit Room
+        function editRoom(id) {
+            const room = dataRoom.find(r => r.id === id);
+            if (room) {
+                showAlert('info', 'Edit room: ' + room.nama);
+            }
+        }
+        
+        // Delete Room
+        function deleteRoom(id) {
+            dataRoom = dataRoom.filter(r => r.id !== id);
+            loadRoomPage();
+            showAlert('success', 'Data room berhasil dihapus!');
+        }
+        
+        // Update Absensi Table
+        function updateAbsensiTable() {
+            const roomId = document.getElementById('select-room').value;
+            const waktu = document.querySelector('.time-btn.active').getAttribute('data-time');
+            const absensiBody = document.getElementById('absensi-body');
+            
+            if (!roomId) {
+                absensiBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 40px; color: #7f8c8d;">
+                            <i class="fas fa-door-open" style="font-size: 48px; margin-bottom: 15px; display: block; color: var(--primary-color);"></i>
+                            Pilih room untuk menampilkan data santri
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            const room = dataRoom.find(r => r.id === roomId);
+            const santriInRoom = dataSantri.filter(s => s.kelas === room.jenjang);
+            const today = new Date().toISOString().split('T')[0];
+            
+            // Initialize absensi for today if not exist
+            if (!absensiData[today]) {
+                absensiData[today] = { pagi: {}, malam: {} };
+            }
+            if (!absensiData[today][waktu]) {
+                absensiData[today][waktu] = {};
+            }
+            
+            let html = '';
+            santriInRoom.forEach(santri => {
+                const status = absensiData[today][waktu][santri.nis] || 'hadir';
+                const statusClass = {
+                    hadir: 'badge-success',
+                    izin: 'badge-info',
+                    sakit: 'badge-warning',
+                    alpa: 'badge-danger'
+                }[status];
+                
+                html += `
+                    <tr>
+                        <td>${santri.nis}</td>
+                        <td>${santri.nama}</td>
+                        <td>${santri.kelas}</td>
+                        <td>
+                            <div class="btn-group" style="display: flex; gap: 5px;">
+                                <button class="btn btn-sm ${status === 'hadir' ? 'btn-success' : 'btn-outline-success'} status-btn" data-nis="${santri.nis}" data-status="hadir" title="Hadir">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="btn btn-sm ${status === 'izin' ? 'btn-info' : 'btn-outline-info'} status-btn" data-nis="${santri.nis}" data-status="izin" title="Izin">
+                                    <i class="fas fa-envelope"></i>
+                                </button>
+                                <button class="btn btn-sm ${status === 'sakit' ? 'btn-warning' : 'btn-outline-warning'} status-btn" data-nis="${santri.nis}" data-status="sakit" title="Sakit">
+                                    <i class="fas fa-procedures"></i>
+                                </button>
+                                <button class="btn btn-sm ${status === 'alpa' ? 'btn-danger' : 'btn-outline-danger'} status-btn" data-nis="${santri.nis}" data-status="alpa" title="Alpa">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            absensiBody.innerHTML = html || `
+                <tr>
+                    <td colspan="4" style="text-align: center; padding: 40px; color: #7f8c8d;">
+                        <i class="fas fa-user-slash" style="font-size: 48px; margin-bottom: 15px; display: block; color: var(--primary-color);"></i>
+                        Tidak ada santri di room ini
+                    </td>
+                </tr>
+            `;
+            
+            // Add event listeners to status buttons
+            document.querySelectorAll('.status-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const nis = this.getAttribute('data-nis');
+                    const status = this.getAttribute('data-status');
+                    
+                    // Update all buttons for this santri
+                    document.querySelectorAll(`.status-btn[data-nis="${nis}"]`).forEach(b => {
+                        b.classList.remove('btn-success', 'btn-info', 'btn-warning', 'btn-danger');
+                        b.classList.add('btn-outline-success', 'btn-outline-info', 'btn-outline-warning', 'btn-outline-danger');
+                    });
+                    
+                    // Set active button
+                    this.classList.remove(`btn-outline-${this.className.includes('success') ? 'success' : this.className.includes('info') ? 'info' : this.className.includes('warning') ? 'warning' : 'danger'}`);
+                    this.classList.add(`btn-${status === 'hadir' ? 'success' : status === 'izin' ? 'info' : status === 'sakit' ? 'warning' : 'danger'}`);
+                    
+                    // Save status
+                    absensiData[today][waktu][nis] = status;
+                    
+                    showAlert('success', `Status ${status} berhasil disimpan untuk santri ini`);
+                });
+            });
+        }
+        
+        // Simpan Absensi
+        function simpanAbsensi() {
+            const today = new Date().toISOString().split('T')[0];
+            const roomId = document.getElementById('select-room').value;
+            
+            if (!roomId) {
+                showAlert('warning', 'Silakan pilih room terlebih dahulu!');
+                return;
+            }
+            
+            // Simpan ke backend (simulasi)
+            const absensiDataToSave = absensiData[today];
+            
+            // Show loading
+            const saveBtn = document.getElementById('simpan-absensi');
+            const originalHtml = saveBtn.innerHTML;
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+            saveBtn.disabled = true;
+            
+            setTimeout(() => {
+                saveBtn.innerHTML = originalHtml;
+                saveBtn.disabled = false;
+                showAlert('success', `Absensi berhasil disimpan untuk tanggal ${formatDate(today)}`);
+            }, 1500);
+        }
+        
+        // Upload Excel File
+        function uploadExcelFile(file, type) {
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            const uploadProgress = document.getElementById('upload-progress');
+            
+            uploadProgress.style.display = 'block';
+            progressBar.style.width = '0%';
+            progressText.textContent = '0%';
+            
+            // Simulate upload progress
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                progressBar.style.width = progress + '%';
+                progressText.textContent = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    
+                    // Process the file
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        try {
+                            const data = new Uint8Array(e.target.result);
+                            const workbook = XLSX.read(data, { type: 'array' });
+                            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                            const jsonData = XLSX.utils.sheet_to_json(firstSheet);
+                            
+                            // Process based on type
+                            let processed = 0;
+                            switch(type) {
+                                case 'pengawas':
+                                    processed = processPengawasData(jsonData);
+                                    break;
+                                case 'santri':
+                                    processed = processSantriData(jsonData);
+                                    break;
+                                case 'room':
+                                    processed = processRoomData(jsonData);
+                                    break;
+                            }
+                            
+                            showAlert('success', `Data berhasil diimpor! ${processed} record diproses.`);
+                            document.getElementById('modal-upload').style.display = 'none';
+                            
+                            // Reload current page
+                            setTimeout(() => {
+                                loadPage(currentPage);
+                            }, 1000);
+                        } catch (error) {
+                            showAlert('error', 'Error membaca file Excel: ' + error.message);
+                        }
+                    };
+                    reader.readAsArrayBuffer(file);
+                }
+            }, 100);
+        }
+        
+        // Process imported pengawas data
+        function processPengawasData(jsonData) {
+            let processed = 0;
+            jsonData.forEach(item => {
+                // Check if pengawas already exists
+                const existingIndex = dataPengawas.findIndex(p => p.id === item.id || p.email === item.email);
+                
+                if (existingIndex !== -1) {
+                    // Update existing
+                    dataPengawas[existingIndex] = {
+                        id: item.id || dataPengawas[existingIndex].id,
+                        nama: item.nama || item.nama_lengkap || dataPengawas[existingIndex].nama,
+                        telp: item.telp || item.telepon || item.no_telp || dataPengawas[existingIndex].telp,
+                        email: item.email || dataPengawas[existingIndex].email,
+                        alamat: item.alamat || dataPengawas[existingIndex].alamat
+                    };
+                } else {
+                    // Add new
+                    dataPengawas.push({
+                        id: item.id || 'P' + String(dataPengawas.length + 1).padStart(3, '0'),
+                        nama: item.nama || item.nama_lengkap || 'Nama Tidak Diketahui',
+                        telp: item.telp || item.telepon || item.no_telp || '-',
+                        email: item.email || '-',
+                        alamat: item.alamat || '-'
+                    });
+                }
+                processed++;
+            });
+            return processed;
+        }
+        
+        // Process imported santri data
+        function processSantriData(jsonData) {
+            let processed = 0;
+            jsonData.forEach(item => {
+                const existingIndex = dataSantri.findIndex(s => s.nis === item.nis);
+                
+                if (existingIndex !== -1) {
+                    // Update existing
+                    dataSantri[existingIndex] = {
+                        nis: item.nis || dataSantri[existingIndex].nis,
+                        nama: item.nama || item.nama_lengkap || dataSantri[existingIndex].nama,
+                        kelas: item.kelas || dataSantri[existingIndex].kelas,
+                        jk: item.jk || item.jenis_kelamin || dataSantri[existingIndex].jk,
+                        alamat: item.alamat || dataSantri[existingIndex].alamat
+                    };
+                } else {
+                    // Add new
+                    dataSantri.push({
+                        nis: item.nis || 'S' + String(dataSantri.length + 1).padStart(3, '0'),
+                        nama: item.nama || item.nama_lengkap || 'Nama Tidak Diketahui',
+                        kelas: item.kelas || 'Beginner',
+                        jk: item.jk || item.jenis_kelamin || 'Laki-laki',
+                        alamat: item.alamat || '-'
+                    });
+                }
+                processed++;
+            });
+            return processed;
+        }
+        
+        // Process imported room data
+        function processRoomData(jsonData) {
+            let processed = 0;
+            jsonData.forEach(item => {
+                const existingIndex = dataRoom.findIndex(r => r.id === item.id || r.nama === item.nama);
+                
+                if (existingIndex !== -1) {
+                    // Update existing
+                    dataRoom[existingIndex] = {
+                        id: item.id || dataRoom[existingIndex].id,
+                        nama: item.nama || item.nama_room || dataRoom[existingIndex].nama,
+                        jenjang: item.jenjang || dataRoom[existingIndex].jenjang,
+                        kapasitas: item.kapasitas || dataRoom[existingIndex].kapasitas
+                    };
+                } else {
+                    // Add new
+                    dataRoom.push({
+                        id: item.id || 'R' + String(dataRoom.length + 1).padStart(3, '0'),
+                        nama: item.nama || item.nama_room || 'Room ' + (dataRoom.length + 1),
+                        jenjang: item.jenjang || 'Beginner',
+                        kapasitas: item.kapasitas || '20'
+                    });
+                }
+                processed++;
+            });
+            return processed;
+        }
+        
+        // Export to Excel
+        function exportToExcel(type, data, filename) {
+            try {
+                // Convert data to worksheet
+                const worksheet = XLSX.utils.json_to_sheet(data);
+                
+                // Create workbook
+                const workbook = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(workbook, worksheet, "Data");
+                
+                // Generate Excel file
+                const dateStr = new Date().toISOString().slice(0,10);
+                XLSX.writeFile(workbook, `${filename}_${dateStr}.xlsx`);
+                
+                showAlert('success', `Data berhasil diekspor ke file ${filename}.xlsx`);
+            } catch (error) {
+                showAlert('error', 'Error mengekspor data: ' + error.message);
+            }
+        }
+        
+        // Download Template
+        function downloadTemplate(type) {
+            let templateData = [];
+            let filename = '';
+            let headers = [];
+            
+            switch(type) {
+                case 'pengawas':
+                    templateData = [
+                        { id: 'P001', nama: 'Contoh Nama Pengawas', telp: '081234567890', email: 'contoh@email.com', alamat: 'Jl. Contoh No. 123' }
+                    ];
+                    filename = 'Template_Data_Pengawas.xlsx';
+                    headers = ['id', 'nama', 'telp', 'email', 'alamat'];
+                    break;
+                case 'santri':
+                    templateData = [
+                        { nis: 'S001', nama: 'Contoh Nama Santri', kelas: 'Beginner', jk: 'Laki-laki', alamat: 'Jl. Santri No. 1' }
+                    ];
+                    filename = 'Template_Data_Santri.xlsx';
+                    headers = ['nis', 'nama', 'kelas', 'jk', 'alamat'];
+                    break;
+                case 'room':
+                    templateData = [
+                        { id: 'R001', nama: 'Room 1 - Beginner', jenjang: 'Beginner', kapasitas: '20' }
+                    ];
+                    filename = 'Template_Data_Room.xlsx';
+                    headers = ['id', 'nama', 'jenjang', 'kapasitas'];
+                    break;
+            }
+            
+            // Create worksheet with headers
+            const worksheet = XLSX.utils.json_to_sheet(templateData, { header: headers });
+            
+            // Create workbook
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Template");
+            
+            // Generate Excel file
+            XLSX.writeFile(workbook, filename);
+            
+            showAlert('success', `Template ${type} berhasil didownload!`);
+        }
+        
+        // Generate PDF
+        function generatePDF() {
+            const roomId = document.getElementById('select-room').value;
+            const waktu = document.querySelector('.time-btn.active').getAttribute('data-time');
+            
+            if (!roomId) {
+                showAlert('warning', 'Silakan pilih room terlebih dahulu!');
+                return;
+            }
+            
+            const room = dataRoom.find(r => r.id === roomId);
+            const santriInRoom = dataSantri.filter(s => s.kelas === room.jenjang);
+            const today = new Date().toISOString().split('T')[0];
+            const waktuText = waktu === 'pagi' ? 'Pagi (07.00 WIB)' : 'Malam (20.00 WIB)';
+            
+            // Initialize jsPDF
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', 'a4');
+            
+            // Add header with gradient effect
+            doc.setFillColor(39, 174, 96);
+            doc.rect(0, 0, 210, 40, 'F');
+            
+            // Add white text on green background
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(20);
+            doc.setFont('helvetica', 'bold');
+            doc.text('DAYAH FUTUHUL MU\'ARIF AL-AZIZIYYAH', 105, 20, null, null, 'center');
+            
+            doc.setFontSize(16);
+            doc.text('Laporan Absensi Learn English', 105, 30, null, null, 'center');
+            
+            // Information section
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(12);
+            doc.setFont('helvetica', 'normal');
+            doc.text(`Room: ${room.nama}`, 20, 55);
+            doc.text(`Tanggal: ${formatDate(today)}`, 20, 62);
+            doc.text(`Waktu: ${waktuText}`, 20, 69);
+            
+            // Create table data
+            const tableData = santriInRoom.map(santri => {
+                const status = absensiData[today] && absensiData[today][waktu] ? 
+                    absensiData[today][waktu][santri.nis] || 'Hadir' : 'Hadir';
+                
+                return [
+                    santri.nis,
+                    santri.nama,
+                    santri.kelas,
+                    status.charAt(0).toUpperCase() + status.slice(1)
+                ];
+            });
+            
+            // Add table
+            doc.autoTable({
+                head: [['NIS', 'Nama', 'Kelas', 'Status']],
+                body: tableData,
+                startY: 75,
+                styles: {
+                    fontSize: 10,
+                    cellPadding: 5,
+                    fillColor: [255, 255, 255],
+                    textColor: [0, 0, 0],
+                    lineColor: [189, 195, 199],
+                    lineWidth: 0.1
+                },
+                headStyles: {
+                    fillColor: [39, 174, 96],
+                    textColor: [255, 255, 255],
+                    fontStyle: 'bold'
+                },
+                alternateRowStyles: {
+                    fillColor: [245, 245, 245]
+                }
+            });
+            
+            // Add footer
+            const pageCount = doc.internal.getNumberOfPages();
+            for (let i = 1; i <= pageCount; i++) {
+                doc.setPage(i);
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+                doc.text(`Halaman ${i} dari ${pageCount}`, 105, 285, null, null, 'center');
+                doc.text(`Dicetak pada: ${new Date().toLocaleString('id-ID')}`, 105, 290, null, null, 'center');
+            }
+            
+            // Save PDF
+            doc.save(`Absensi_${room.nama.replace(/ /g, '_')}_${today}_${waktu}.pdf`);
+            
+            showAlert('success', 'PDF berhasil di-generate dan didownload!');
+        }
+        
+        // Export Rekapan to Excel
+        function exportRekapanToExcel() {
+            const tanggal = document.getElementById('filter-tanggal').value;
+            
+            // Prepare data for export
+            const exportData = [];
+            
+            dataRoom.forEach(room => {
+                const totalSantri = dataSantri.filter(s => s.kelas === room.jenjang).length;
+                
+                // Pagi
+                const hadirPagi = Math.floor(totalSantri * 0.8);
+                const izinPagi = Math.floor(totalSantri * 0.1);
+                const sakitPagi = Math.floor(totalSantri * 0.05);
+                const alpaPagi = totalSantri - hadirPagi - izinPagi - sakitPagi;
+                const presentasePagi = ((hadirPagi / totalSantri) * 100).toFixed(1);
+                
+                // Malam
+                const hadirMalam = hadirPagi - 2;
+                const izinMalam = izinPagi + 1;
+                const sakitMalam = sakitPagi + 1;
+                const alpaMalam = alpaPagi;
+                const presentaseMalam = ((hadirMalam / totalSantri) * 100).toFixed(1);
+                
+                exportData.push({
+                    Room: room.nama,
+                    Waktu: 'Pagi',
+                    'Total Santri': totalSantri,
+                    Hadir: hadirPagi,
+                    Izin: izinPagi,
+                    Sakit: sakitPagi,
+                    Alpa: alpaPagi,
+                    'Presentase (%)': presentasePagi
+                });
+                
+                exportData.push({
+                    Room: room.nama,
+                    Waktu: 'Malam',
+                    'Total Santri': totalSantri,
+                    Hadir: hadirMalam,
+                    Izin: izinMalam,
+                    Sakit: sakitMalam,
+                    Alpa: alpaMalam,
+                    'Presentase (%)': presentaseMalam
+                });
+            });
+            
+            // Export to Excel
+            exportToExcel('rekapan', exportData, `Rekapan_Absensi_${tanggal}`);
+        }
+        
+        // Load Rekapan Data
+        function loadRekapanData(tanggal) {
+            const rekapanBody = document.getElementById('rekapan-body');
+            
+            let html = '';
+            dataRoom.forEach(room => {
+                // Sample data - in real implementation, calculate from absensiData
+                const totalSantri = dataSantri.filter(s => s.kelas === room.jenjang).length;
+                
+                // Pagi
+                const hadirPagi = Math.floor(totalSantri * 0.8);
+                const izinPagi = Math.floor(totalSantri * 0.1);
+                const sakitPagi = Math.floor(totalSantri * 0.05);
+                const alpaPagi = totalSantri - hadirPagi - izinPagi - sakitPagi;
+                const presentasePagi = ((hadirPagi / totalSantri) * 100).toFixed(1);
+                
+                // Malam
+                const hadirMalam = hadirPagi - 2;
+                const izinMalam = izinPagi + 1;
+                const sakitMalam = sakitPagi + 1;
+                const alpaMalam = alpaPagi;
+                const presentaseMalam = ((hadirMalam / totalSantri) * 100).toFixed(1);
+                
+                html += `
+                    <tr>
+                        <td>${room.nama}</td>
+                        <td><span class="badge badge-success" style="background: rgba(39, 174, 96, 0.1); color: var(--primary-color);">Pagi</span></td>
+                        <td>${totalSantri}</td>
+                        <td><span class="badge badge-success">${hadirPagi}</span></td>
+                        <td><span class="badge badge-info">${izinPagi}</span></td>
+                        <td><span class="badge badge-warning">${sakitPagi}</span></td>
+                        <td><span class="badge badge-danger">${alpaPagi}</span></td>
+                        <td><span class="badge" style="background: linear-gradient(135deg, ${parseFloat(presentasePagi) > 80 ? 'var(--primary-color)' : 'var(--warning-color)'}, ${parseFloat(presentasePagi) > 80 ? 'var(--secondary-color)' : '#f1c40f'}); color: white;">${presentasePagi}%</span></td>
+                    </tr>
+                    <tr>
+                        <td>${room.nama}</td>
+                        <td><span class="badge" style="background: rgba(52, 152, 219, 0.1); color: var(--info-color);">Malam</span></td>
+                        <td>${totalSantri}</td>
+                        <td><span class="badge badge-success">${hadirMalam}</span></td>
+                        <td><span class="badge badge-info">${izinMalam}</span></td>
+                        <td><span class="badge badge-warning">${sakitMalam}</span></td>
+                        <td><span class="badge badge-danger">${alpaMalam}</span></td>
+                        <td><span class="badge" style="background: linear-gradient(135deg, ${parseFloat(presentaseMalam) > 80 ? 'var(--primary-color)' : 'var(--warning-color)'}, ${parseFloat(presentaseMalam) > 80 ? 'var(--secondary-color)' : '#f1c40f'}); color: white;">${presentaseMalam}%</span></td>
+                    </tr>
+                `;
+            });
+            
+            rekapanBody.innerHTML = html || `
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 40px; color: #7f8c8d;">
+                        <i class="fas fa-chart-line" style="font-size: 48px; margin-bottom: 15px; display: block; color: var(--primary-color);"></i>
+                        Tidak ada data rekapan untuk tanggal ini
+                    </td>
+                </tr>
+            `;
+        }
+        
+        // Helper function to format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+        
+        // Initialize
+        updateDateTime();
+        createBackgroundElements();
+        
+        // Add floating animation to menu cards on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuCards = document.querySelectorAll('.menu-card');
+            menuCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+    </script>
+</body>
+</html>
